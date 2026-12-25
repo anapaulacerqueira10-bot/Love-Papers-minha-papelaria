@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Love Papers - minha papelaria</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<main id="library">
+  <header class="topo">
+    <h1><img src="icon.svg" alt="" width="44" height="44"> Love Papers - minha papelaria</h1>
+    <button type="button" class="primario" id="btn-new">+ Novo caderno</button>
+  </header>
+  <p id="aviso" class="aviso" hidden></p>
+  <p id="vazio" class="vazio" hidden>Sua estante está vazia. Crie o primeiro caderno.</p>
+  <ul id="estante"></ul>
+</main>
+
+<main id="editor" hidden>
+  <header class="barra">
+    <button type="button" id="btn-back" aria-label="Voltar para a estante"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Estante</button>
+    <button type="button" id="title" title="Renomear caderno"></button>
+    <span class="espaco"></span>
+    <button type="button" id="btn-undo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 016 6"/></svg> Desfazer</button>
+    <button type="button" id="btn-redo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 00-6 6"/></svg> Refazer</button>
+    <button type="button" id="btn-stickers" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9.5a2.5 2.5 0 100 5 2.500 2.500 0 000-5zM12 9.500C8 7 9 3 12 3s4 4 0 6.500M14.400 11.200c1.6-4.400 5.600-4 6.600-1.200s-2 5.400-6.600 3M13.500 14c3.700 3 2.200 6.600-.700 7s-4.900-3-2.300-7M9.600 13c-4.400 2.400-7.600-.2-6.600-3s5-3.200 6.600 1.200"/></svg> Adesivos</button>
+    <button type="button" id="btn-export"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> PNG</button>
+  </header>
+
+  <div class="barra ferramentas" role="toolbar" aria-label="Ferramentas">
+    <div class="grupo" id="tools">
+      <button type="button" data-tool="pen">Caneta</button>
+      <button type="button" data-tool="marker">Marca-texto</button>
+      <button type="button" data-tool="eraser">Borracha</button>
+      <button type="button" data-tool="move">Mover</button>
+    </div>
+    <div class="grupo" id="colors" aria-label="Cores"></div>
+    <div class="grupo" id="sizes" aria-label="Espessura"></div>
+  </div>
+
+  <div id="mesa"><div id="folha"></div></div>
+
+  <aside id="gaveta" hidden aria-label="Adesivos">
+    <div class="gaveta-topo"><h2>Adesivos</h2><button type="button" id="btn-close-stickers">Fechar</button></div>
+    <div id="adesivos"></div>
+  </aside>
+
+  <footer class="barra">
+    <button type="button" id="btn-prev" aria-label="Página anterior"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="contador" aria-live="polite"></span>
+    <button type="button" id="btn-next" aria-label="Próxima página"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" id="btn-add">+ Página</button>
+    <select id="template" aria-label="Modelo da página"></select>
+    <input type="date" id="date" aria-label="Data da página">
+    <span class="espaco"></span>
+    <button type="button" id="btn-del-page">Excluir página</button>
+  </footer>
+</main>
+
+<div id="modal" hidden>
+  <form id="form-new" role="dialog" aria-modal="true" aria-labelledby="form-title">
+    <h2 id="form-title">Novo caderno</h2>
+    <label>Nome <input type="text" id="new-title" maxlength="60" placeholder="Meu planner" autocomplete="off"></label>
+    <label>Primeira página <select id="new-template"></select></label>
+    <fieldset><legend>Capa</legend><div id="capas"></div></fieldset>
+    <div class="acoes">
+      <button type="button" id="btn-cancel">Cancelar</button>
+      <button type="submit" class="primario">Criar</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" role="status" hidden></div>
+
+<script src="js/identidade.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/stickers.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
